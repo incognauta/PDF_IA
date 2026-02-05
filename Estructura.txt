@@ -1,0 +1,85 @@
+PDF_IA/
+├── README.md
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+├── requirements.txt
+│
+├── backend/
+│   ├── Dockerfile
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── core/
+│   │   │   ├── __init__.py
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   └── security.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── document.py
+│   │   │   ├── notebook.py
+│   │   │   └── user.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── pdf_processor.py
+│   │   │   ├── llm_service.py
+│   │   │   ├── summary_service.py
+│   │   │   ├── qa_service.py
+│   │   │   └── notebook_service.py
+│   │   ├── api/
+│   │   │   ├── __init__.py
+│   │   │   ├── v1/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── endpoints/
+│   │   │   │   │   ├── documents.py
+│   │   │   │   │   ├── notebooks.py
+│   │   │   │   │   ├── chat.py
+│   │   │   │   │   └── summaries.py
+│   │   │   │   └── api.py
+│   │   └── utils/
+│   │       ├── __init__.py
+│   │       ├── pdf_utils.py
+│   │       ├── text_processing.py
+│   │       └── embeddings.py
+│   └── tests/
+│       ├── __init__.py
+│       ├── test_pdf_processor.py
+│       └── test_services.py
+│
+├── frontend/
+│   ├── Dockerfile
+│   ├── streamlit_app.py
+│   ├── pages/
+│   │   ├── upload.py
+│   │   ├── notebooks.py
+│   │   ├── chat.py
+│   │   └── summary.py
+│   └── components/
+│       ├── __init__.py
+│       ├── sidebar.py
+│       └── pdf_viewer.py
+│
+├── notebooks/
+│   ├── data_storage/
+│   │   ├── matematicas/
+│   │   ├── leyes/
+│   │   ├── ciencias/
+│   │   └── general/
+│   └── templates/
+│       └── notebook_template.ipynb
+│
+├── data/
+│   ├── uploads/
+│   ├── processed/
+│   └── embeddings/
+│
+├── scripts/
+│   ├── setup_db.py
+│   ├── migrate_data.py
+│   └── backup.py
+│
+└── docs/
+    ├── api.md
+    ├── setup.md
+    └── deployment.md

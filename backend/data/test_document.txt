@@ -1,0 +1,16 @@
+La Inteligencia Artificial y el Machine Learning
+
+La inteligencia artificial (IA) es una rama de la informática que busca crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana. Estas tareas incluyen el reconocimiento de voz, la toma de decisiones, la traducción de idiomas y el reconocimiento visual.
+
+Machine Learning (Aprendizaje Automático)
+El machine learning es un subcampo de la IA que permite a las computadoras aprender y mejorar su rendimiento sin ser programadas explícitamente. Los algoritmos de machine learning utilizan datos de entrenamiento para identificar patrones y hacer predicciones.
+
+Existen tres tipos principales de machine learning:
+1. Aprendizaje Supervisado: El modelo aprende de ejemplos etiquetados
+2. Aprendizaje No Supervisado: El modelo encuentra patrones en datos sin etiquetar
+3. Aprendizaje por Refuerzo: El modelo aprende mediante prueba y error
+
+Aplicaciones Modernas
+Hoy en día, la IA y el ML se utilizan en múltiples industrias: desde asistentes virtuales como Siri y Alexa, hasta sistemas de recomendación en Netflix y YouTube, pasando por vehículos autónomos y diagnóstico médico.
+
+El futuro de la IA promete revolucionar aún más nuestra forma de vivir y trabajar.

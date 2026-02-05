@@ -1,0 +1,133 @@
+# DOCUMENTACIÓN DE DEPENDENCIAS - PDF_IA Backend
+
+## DEPENDENCIAS INSTALADAS Y SU PROPÓSITO
+
+### 1. FRAMEWORK WEB Y API
+
+#### FastAPI (v0.119.0)
+- **Propósito:** Framework web moderno para crear APIs REST
+- **Por qué la elegimos:**
+  * Documentación automática con Swagger UI
+  * Validación automática de datos con Pydantic
+  * Alto rendimiento (basado en Starlette y asyncio)
+  * Type hints nativos de Python
+  * Fácil de aprender si conoces Flask
+- **Uso en nuestro proyecto:** Base para toda la API REST que recibirá PDFs y devolverá resúmenes
+
+#### Uvicorn (v0.37.0) con extras [standard]
+- **Propósito:** Servidor ASGI de alto rendimiento para ejecutar FastAPI
+- **Extras incluidos:**
+  * uvloop: Loop de eventos más rápido que asyncio
+  * httptools: Parser HTTP en C
+  * websockets: Soporte para WebSockets
+  * watchfiles: Auto-recarga en desarrollo
+- **Uso en nuestro proyecto:** Servidor que ejecutará nuestra API
+
+### 2. VALIDACIÓN Y SERIALIZACIÓN
+
+#### Pydantic (v2.12.3)
+- **Propósito:** Validación de datos usando type hints de Python
+- **Dependencias automáticas:**
+  * pydantic-core: Motor de validación en Rust (ultra-rápido)
+  * annotated-types: Tipos anotados avanzados
+  * typing-extensions: Extensiones de tipos
+- **Uso en nuestro proyecto:** Validar datos de entrada (PDFs, configuraciones) y salida (resúmenes, respuestas)
+
+### 3. BASE DE DATOS
+
+#### SQLAlchemy (v2.0.44)
+- **Propósito:** ORM (Object-Relational Mapping) más popular de Python
+- **Dependencias:**
+  * greenlet: Concurrencia asíncrona
+- **Uso en nuestro proyecto:** 
+  * Almacenar metadatos de documentos procesados
+  * Guardar usuarios y sesiones
+  * Más adelante: almacenar embeddings si usamos PostgreSQL
+
+### 4. PROCESAMIENTO DE PDFs
+
+#### PyPDF2 (v3.0.1)
+- **Propósito:** Extraer texto de archivos PDF
+- **Por qué esta librería:**
+  * Ligera y sin dependencias complejas
+  * Buena para PDFs simples con texto
+  * No requiere instalación de binarios externos
+- **Uso en nuestro proyecto:** Primer paso para convertir PDFs a texto plano
+- **Limitaciones:** No funciona bien con PDFs escaneados o con layouts complejos
+
+### 5. INTELIGENCIA ARTIFICIAL
+
+#### OpenAI (v2.5.0)
+- **Propósito:** Cliente oficial para interactuar con la API de OpenAI
+- **Dependencias importantes:**
+  * httpx: Cliente HTTP asíncrono moderno
+  * httpcore: Core de httpx
+  * jiter: Parser JSON ultra-rápido
+  * tqdm: Barras de progreso
+  * distro: Información del sistema operativo
+- **Uso en nuestro proyecto:**
+  * Generar resúmenes de documentos (GPT-3.5/GPT-4)
+  * Crear embeddings para búsqueda semántica
+  * Sistema de preguntas y respuestas
+  * Clasificar documentos por tema
+
+### 6. MANEJO DE ARCHIVOS
+
+#### python-multipart (v0.0.20)
+- **Propósito:** Manejo de formularios multipart/form-data
+- **Uso en nuestro proyecto:** Recibir archivos PDF subidos por los usuarios en la API
+
+#### aiofiles (v25.1.0)
+- **Propósito:** Operaciones de archivos asíncronas
+- **Uso en nuestro proyecto:** 
+  * Leer/escribir PDFs sin bloquear el servidor
+  * Guardar documentos procesados
+  * Manejar archivos de notebooks de forma asíncrona
+
+### 7. CONFIGURACIÓN
+
+#### python-dotenv (v1.1.1) - Instalada automáticamente con uvicorn
+- **Propósito:** Cargar variables de entorno desde archivo .env
+- **Uso en nuestro proyecto:** Configurar API keys, URLs de base de datos, etc.
+
+### 8. DESARROLLO Y TESTING
+
+#### pytest (v8.4.2)
+- **Propósito:** Framework de testing más popular de Python
+- **Dependencias:**
+  * pluggy: Sistema de plugins
+  * iniconfig: Configuración INI
+  * packaging: Manejo de versiones
+- **Uso en nuestro proyecto:** Testing de servicios, endpoints y procesamiento de PDFs
+
+#### black (v25.9.0)
+- **Propósito:** Formateador automático de código Python
+- **Dependencias:**
+  * pathspec: Patrones de archivos
+  * platformdirs: Directorios específicos del sistema
+  * mypy-extensions: Extensiones para type checking
+- **Uso en nuestro proyecto:** Mantener código consistente y legible
+
+### 9. DEPENDENCIAS DE SOPORTE
+
+#### Starlette (v0.48.0)
+- **Propósito:** Framework web ligero (base de FastAPI)
+- **Automáticamente instalada con FastAPI**
+
+#### Click (v8.3.0)
+- **Propósito:** Librería para interfaces de línea de comandos
+- **Instalada con uvicorn para sus comandos CLI**
+
+## PRÓXIMAS DEPENDENCIAS A AGREGAR
+
+### Cuando necesitemos más funcionalidad:
+
+1. **Redis**: Para cache de respuestas de OpenAI (ahorro de costos)
+2. **PostgreSQL + pgvector**: Para almacenar embeddings y búsqueda vectorial
+3. **LangChain**: Para manejo avanzado de documentos y chains de LLM
+4. **scikit-learn**: Para clasificación automática de documentos
+5. **spacy/nltk**: Para procesamiento de lenguaje natural más avanzado
+
+## TOTAL DE ESPACIO UTILIZADO
+
+Las dependencias instaladas ocupan aproximadamente 50MB de espacio en disco, lo cual es razonable para el conjunto de funcionalidades que proporcionan.

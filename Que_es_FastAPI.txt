@@ -1,0 +1,161 @@
+# ¿QUÉ ES FASTAPI?
+
+## DEFINICIÓN
+FastAPI es un framework web moderno y de alto rendimiento para crear APIs REST con Python 3.8+. Fue creado por Sebastián Ramirez y se basa en estándares abiertos como OpenAPI y JSON Schema.
+
+## CARACTERÍSTICAS PRINCIPALES
+
+### 1. **Rendimiento Ultra-Alto**
+- Uno de los frameworks de Python más rápidos disponibles
+- Comparable con NodeJS y Go
+- Basado en Starlette (para la web) y Pydantic (para los datos)
+
+### 2. **Documentación Automática**
+- Genera automáticamente documentación interactiva
+- Swagger UI disponible en `/docs`
+- ReDoc disponible en `/redoc`
+- No necesitas escribir documentación manualmente
+
+### 3. **Type Hints Nativos**
+- Usa las anotaciones de tipo de Python
+- Autocompletado en editores
+- Detección de errores antes de ejecutar
+
+### 4. **Validación Automática**
+- Validación automática de datos de entrada
+- Conversión automática de tipos
+- Errores claros cuando los datos son inválidos
+
+### 5. **Async/Await Nativo**
+- Soporte completo para programación asíncrona
+- También funciona con código síncrono normal
+
+## VENTAJAS SOBRE OTROS FRAMEWORKS
+
+### vs Flask:
+- **FastAPI:** Documentación automática, validación automática, type hints
+- **Flask:** Más simple pero requiere más configuración manual
+
+### vs Django:
+- **FastAPI:** Más rápido, enfocado en APIs, menos configuración
+- **Django:** Framework completo con ORM incluido, mejor para apps web completas
+
+### vs Express.js (Node):
+- **FastAPI:** Python (más fácil para IA/ML), documentación automática
+- **Express:** JavaScript, ecosystem de npm más grande
+
+## CASOS DE USO IDEALES
+
+1. **APIs REST modernas**
+2. **Microservicios**
+3. **Aplicaciones de Machine Learning** (como nuestro proyecto)
+4. **APIs que necesitan alta performance**
+5. **Proyectos que requieren documentación automática**
+
+## CONCEPTOS CLAVE
+
+### 1. **Aplicación FastAPI**
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+```
+
+### 2. **Decoradores de Ruta**
+- `@app.get()` - Para obtener datos
+- `@app.post()` - Para crear datos
+- `@app.put()` - Para actualizar datos
+- `@app.delete()` - Para eliminar datos
+
+### 3. **Path Parameters**
+```python
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    return {"user_id": user_id}
+```
+
+### 4. **Query Parameters**
+```python
+@app.get("/items/")
+def read_items(skip: int = 0, limit: int = 10):
+    return {"skip": skip, "limit": limit}
+```
+
+### 5. **Request Body**
+```python
+from pydantic import BaseModel
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+@app.post("/items/")
+def create_item(item: Item):
+    return item
+```
+
+## FLUJO TÍPICO DE UNA REQUEST
+
+1. **Cliente envía request** → `/api/v1/documents/upload`
+2. **FastAPI recibe la request** → Verifica la ruta
+3. **Validación automática** → Valida datos según los type hints
+4. **Ejecuta la función** → Llama a tu código
+5. **Serialización automática** → Convierte la respuesta a JSON
+6. **Envía response** → Devuelve al cliente
+
+## ESTRUCTURA DE UN PROYECTO FASTAPI
+
+```
+mi_proyecto/
+├── main.py              # Aplicación principal
+├── routers/             # Rutas organizadas
+│   ├── users.py
+│   └── items.py
+├── models/              # Modelos Pydantic
+├── database.py          # Configuración DB
+└── requirements.txt
+```
+
+## POR QUÉ LO ELEGIMOS PARA PDF_IA
+
+1. **Subida de archivos:** Excelente soporte para multipart/form-data
+2. **Integración con IA:** Perfecto para APIs que llaman a OpenAI
+3. **Documentación:** Los usuarios podrán ver y probar la API fácilmente
+4. **Async:** Perfecto para operaciones de IA que pueden tomar tiempo
+5. **Type Safety:** Evita errores con tipos de datos de documentos
+6. **Performance:** Puede manejar múltiples usuarios subiendo PDFs
+
+## EJEMPLO PRÁCTICO PARA NUESTRO PROYECTO
+
+```python
+from fastapi import FastAPI, UploadFile, File
+from pydantic import BaseModel
+
+app = FastAPI(title="PDF_IA", description="API para procesar PDFs con IA")
+
+class DocumentResponse(BaseModel):
+    document_id: str
+    summary: str
+    topics: list[str]
+
+@app.post("/upload-pdf/", response_model=DocumentResponse)
+async def upload_pdf(file: UploadFile = File(...)):
+    # 1. Guardar el archivo
+    # 2. Extraer texto del PDF
+    # 3. Enviar a OpenAI para resumen
+    # 4. Clasificar por tema
+    # 5. Guardar en base de datos
+    return DocumentResponse(
+        document_id="123",
+        summary="Resumen del documento...",
+        topics=["matemáticas", "álgebra"]
+    )
+```
+
+## RECURSOS PARA APRENDER MÁS
+
+1. **Documentación oficial:** https://fastapi.tiangolo.com/
+2. **Tutorial interactivo:** Incluido en la documentación
+3. **Nuestro proyecto:** Veremos ejemplos reales mientras construimos
+
+FastAPI es perfecto para nuestro proyecto porque nos permite construir una API robusta rápidamente, con toda la documentación automática para que puedas entender cómo funciona cada endpoint.

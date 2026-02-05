@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  # Base de datos PostgreSQL con extensión pgvector
+  postgres:
+    image: pgvector/pgvector:pg15
+    container_name: pdf_ia_postgres
+    environment:
+      POSTGRES_DB: pdf_ia_db
+      POSTGRES_USER: pdf_ia_user
+      POSTGRES_PASSWORD: pdf_ia_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    networks:
+      - pdf_ia_network
+
+  # Redis para cache
+  redis:
+    image: redis:7-alpine
+    container_name: pdf_ia_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - pdf_ia_network
+
+  # Backend API
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pdf_ia_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://pdf_ia_user:pdf_ia_password@postgres:5432/pdf_ia_db
+      - REDIS_URL=redis://redis:6379
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ./data:/app/data
+      - ./notebooks:/app/notebooks
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - pdf_ia_network
+
+  # Frontend React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pdf_ia_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - pdf_ia_network
+
+volumes:
+  postgres_data:
+
+networks:
+  pdf_ia_network:
+    driver: bridge
